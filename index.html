@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دم، برنج و چای شمال</title>
+<meta name="description" content="طرح مفهومی فروشگاه برنج و چای: از شالیزار تا سفره">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12312f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2312312f'/><ellipse cx='16' cy='16' rx='11' ry='4.5' transform='rotate(-40 16 16)' fill='%23f4f1e2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#which">رد شدن از داستان و رفتن به خرید</a>
+
+<header id="nav" class="over">
+  <a class="logo" href="#top">دم</a>
+  <nav aria-label="بخش‌ها">
+    <a href="#which">کدام برنج؟</a>
+    <a href="#tea">چای چه رنگی؟</a>
+    <a href="#shop">فروشگاه</a>
+  </nav>
+  <button id="openCart" type="button">سبد <b id="cartCount">۰</b></button>
+</header>
+
+<main id="top">
+  <section id="journey" aria-label="از شالیزار تا سفره">
+    <div class="stage">
+      <canvas id="scene" role="img" aria-label="شالیزاری در مه صبح که با پایین رفتن صفحه سبز و طلایی می‌شود و دانه‌هایش در بشقاب می‌نشیند"></canvas>
+      <div class="cap hero" data-from="-1" data-to=".1">
+        <h1>برنج و چای، هر دو باید خوب دم بکشند.</h1>
+        <p>برنج را از شالیزار و چای را از باغ‌های شمال می‌آوریم. بقیه‌اش با قابلمه و قوری شما.</p>
+        <a class="btn" href="#which">برنجم را پیدا کن</a>
+      </div>
+      <div class="cap" data-from=".15" data-to=".33">
+        <h2>اردیبهشت، نشا می‌کنند</h2>
+        <p>نشاها یکی‌یکی و با دست توی آب می‌نشینند.</p>
+      </div>
+      <div class="cap" data-from=".38" data-to=".55">
+        <h2>آخر تابستان، طلا می‌شود</h2>
+        <p>خوشه که از سنگینی سر خم کرد، وقت دروست.</p>
+      </div>
+      <div class="cap mid" data-from=".62" data-to=".77">
+        <h2>دانه از پوست درمی‌آید</h2>
+        <p>شالی خشک می‌شود، پوست می‌اندازد و سفید می‌شود.</p>
+      </div>
+      <div class="cap mid" data-from=".86" data-to="2">
+        <h2>و حالا، دم کشید</h2>
+        <p>بفرمایید سر سفره.</p>
+      </div>
+      <div class="stalk" aria-hidden="true"><i id="stalk"></i></div>
+    </div>
+  </section>
+
+  <section id="which">
+    <div class="two">
+      <div class="ask">
+        <h2>امشب چی می‌پزید؟</h2>
+        <p class="lead">بگویید چه غذایی و برای چند نفر. برنج و وزنش با ما.</p>
+        <div class="dishes" id="dishes" role="radiogroup" aria-label="نوع غذا"></div>
+        <div class="steps">
+          <div class="step"><span id="lp">سر سفره</span><div><button type="button" data-k="people" data-d="1" aria-label="یک نفر بیشتر">+</button><output id="people" aria-labelledby="lp"></output><button type="button" data-k="people" data-d="-1" aria-label="یک نفر کمتر">−</button></div></div>
+          <div class="step"><span id="lt">برنج در هفته</span><div><button type="button" data-k="times" data-d="1" aria-label="یک وعده بیشتر">+</button><output id="times" aria-labelledby="lt"></output><button type="button" data-k="times" data-d="-1" aria-label="یک وعده کمتر">−</button></div></div>
+        </div>
+      </div>
+      <div class="answer">
+        <div id="sack"></div>
+        <div class="verdict" aria-live="polite">
+          <h3 id="vName"></h3>
+          <p id="vWhy"></p>
+          <p class="calc" id="vCalc"></p>
+          <button class="btn dark" id="vAdd" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tea">
+    <div class="wrap teaGrid">
+      <div class="teaText">
+        <h2>چای‌تان چه رنگی باشد؟</h2>
+        <p class="lead">لازم نیست اسم چای‌ها را بلد باشید. رنگ استکان را انتخاب کنید.</p>
+        <label for="strength">کم‌رنگ تا پررنگ</label>
+        <input id="strength" type="range" min="0" max="100" value="58">
+        <div class="ends" aria-hidden="true"><span>کم‌رنگ</span><span>پررنگ</span></div>
+      </div>
+      <div class="glass" aria-hidden="true">
+        <svg viewBox="0 0 360 520">
+          <defs>
+            <clipPath id="cup"><path d="M92 120 C96 190 138 222 134 286 C131 334 100 352 104 402 C107 434 253 434 256 402 C260 352 229 334 226 286 C222 222 264 190 268 120Z"/></clipPath>
+            <linearGradient id="liq" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+          </defs>
+          <ellipse cx="180" cy="452" rx="168" ry="34" fill="#000" opacity=".22"/>
+          <ellipse cx="180" cy="438" rx="160" ry="33" fill="#f3f0e4"/>
+          <ellipse cx="180" cy="436" rx="138" ry="26" fill="none" stroke="#1f7f86" stroke-width="7" stroke-dasharray="3 9"/>
+          <ellipse cx="180" cy="434" rx="104" ry="18" fill="#d9d8c8"/>
+          <g clip-path="url(#cup)">
+            <rect x="80" y="100" width="200" height="350" fill="#fff" opacity=".16"/>
+            <rect x="80" y="158" width="200" height="290" fill="var(--brew)"/>
+            <rect x="80" y="158" width="200" height="290" fill="url(#liq)"/>
+          </g>
+          <ellipse cx="180" cy="158" rx="83" ry="14" fill="var(--brew)"/><ellipse cx="180" cy="158" rx="83" ry="14" fill="#fff" opacity=".2"/>
+          <path d="M92 120 C96 190 138 222 134 286 C131 334 100 352 104 402 C107 434 253 434 256 402 C260 352 229 334 226 286 C222 222 264 190 268 120" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>
+          <ellipse cx="180" cy="120" rx="88" ry="16" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4"/>
+          <path d="M112 176 C120 212 149 236 147 288" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="7" stroke-linecap="round"/>
+          <g class="steam" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M150 96C130 70 168 52 150 20"/><path d="M190 92C172 62 212 44 192 6"/><path d="M226 98C210 74 240 58 226 32"/></g>
+        </svg>
+      </div>
+      <div class="teaPick" aria-live="polite">
+        <h3 id="tName"></h3>
+        <p id="tWhy"></p>
+        <p class="calc" id="tTime"></p>
+        <button class="btn" id="tAdd" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="shopHead">
+        <h2 id="shopTitle"></h2>
+        <div class="worlds" role="group" aria-label="دسته‌ی محصول">
+          <button type="button" data-w="rice">برنج</button><button type="button" data-w="tea">چای</button>
+        </div>
+      </div>
+      <div id="products"></div>
+      <p class="note">این صفحه طرح مفهومی است. اسم فروشگاه، قیمت‌ها و مشخصات محصول‌ها نمونه‌اند.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">قابلمه را بگذارید، قوری را هم.</p>
+    <nav aria-label="پایین صفحه"><a href="#which">کدام برنج؟</a><a href="#tea">چای چه رنگی؟</a><a href="#shop">فروشگاه</a><a href="#top">برگشت به شالیزار</a></nav>
+  </div>
+</footer>
+
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="cartHead"><h2 id="cartTitle">سبد خرید</h2><button type="button" id="closeCart">بستن</button></div>
+  <div id="cartItems"></div>
+  <div class="again"><p>برنج و چای خانه هر ماه همان است؟</p><button type="button" id="again">سفارش قبلی را دوباره بچین</button></div>
+  <div class="cartFoot"><span>جمع</span><b id="cartSum"></b></div>
+  <button type="button" class="btn dark" id="pay">ادامه‌ی خرید</button>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
